@@ -15,6 +15,11 @@
       "id": "infobip",
       "displayName": "Infobip",
       "file": "infobip.json"
+    },
+    {
+      "id": "omnia",
+      "displayName": "Omnia Connect",
+      "file": "omnia.json"
     }
   ]
 }

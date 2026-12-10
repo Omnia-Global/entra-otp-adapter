@@ -1,0 +1,20 @@
+{
+  "deployment": {
+    "enabled": true,
+    "providerName": "Omnia",
+    "languages": ["javascript"],
+    "supportedEndpointRegions": ["global"],
+    "authentication": {
+      "mode": "apiKey",
+      "keyVaultSecretName": "omnia-api-key-secret"
+    },
+    "routes": {
+      "global": {
+        "smsEndpoint": "https://crm.omniaglobal.com.au/api/entra-otp/v1/messages",
+        "voiceEndpoint": "https://crm.omniaglobal.com.au/api/entra-otp/v1/messages",
+        "timeoutMilliseconds": 2500,
+        "retryIntervalSeconds": 30
+      }
+    }
+  }
+}
