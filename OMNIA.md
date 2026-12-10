@@ -60,11 +60,12 @@ unset OMNIA_TOKEN
 
 ## Step 2: Deploy the Function
 
-In Azure Cloud Shell (PowerShell), replace the placeholders with the values Omnia gives you:
+In Azure Cloud Shell (PowerShell). The commit and the package below are the ones Omnia tested;
+use them exactly unless Omnia gives you newer values:
 
 ```powershell
-$repository = '<OWNER>/<REPO>'
-$revision   = '<COMMIT>'   # the exact 40-character commit Omnia tested
+$repository = 'Omnia-Global/entra-otp-adapter'
+$revision   = '6059272ab0b3601b57882cea0ada37c2417bd685'   # the commit Omnia tested
 
 Invoke-WebRequest `
     -Uri "https://raw.githubusercontent.com/$repository/$revision/setup/Setup-Epp.ps1" `
@@ -73,10 +74,12 @@ Invoke-WebRequest `
 # Review the downloaded script before running it.
 .\Setup-Epp.ps1 -SourceRepository $repository -SourceRef $revision `
     -Provider omnia -Language javascript `
-    -PackagePath 'https://github.com/<OWNER>/<REPO>/releases/download/<RELEASE-TAG>/released-package.zip'
+    -PackagePath 'https://github.com/Omnia-Global/entra-otp-adapter/releases/download/epp-packages-3-1-javascript/released-package.zip'
 ```
 
-- `-Language javascript` is the only runtime Omnia provides.
+- `-Language javascript` is the only runtime Omnia provides. The package's SHA-256 is
+  `870f091d28ebfb9882aced28ae6bde9ca82cda573b2f75784e78f09838082f52` (also in the release's
+  `SHA256SUMS.txt`).
 - Setup asks for the tenant, subscription, application, Azure region and hosting plan, shows the
   full plan, and changes nothing until you approve it. Microsoft recommends the Azure region
   closest to your tenant (Australia East for an Australian tenant) and the Flex Consumption plan
@@ -180,6 +183,5 @@ Microsoft for your tenant.
 
 ## To confirm
 
-- `<OWNER>/<REPO>`, `<COMMIT>` and `<RELEASE-TAG>`: this repository is not published yet.
 - Entra's behaviour after a failed or blocked delivery (fallback, user message) during and after
   migration.
